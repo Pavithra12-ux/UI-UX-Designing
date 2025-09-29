@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>My Projects — Portfolio</title>
+  <meta name="description" content="Portfolio page showcasing Travel Website, Meal Prep, Food Delivery App, Weather App and Puppy Login prototypes." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0f1724;
+      --card:#0b1220;
+      --muted:#94a3b8;
+      --accent:#7c3aed; /* purple */
+      --glass: rgba(255,255,255,0.04);
+      --radius:16px;
+      --max-width:1100px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial;
+      background: linear-gradient(180deg, #071025 0%, #071026 40%);
+      color:#e6eef8;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.45;
+      padding:32px 20px;
+      display:flex;
+      justify-content:center;
+    }
+    .container{
+      width:100%;
+      max-width:var(--max-width);
+    }
+
+    header{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      margin-bottom:28px;\    }
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:12px;
+    }
+    .logo{
+      width:48px;height:48px;border-radius:12px;background:linear-gradient(135deg,var(--accent),#06b6d4);display:flex;align-items:center;justify-content:center;font-weight:800;color:white;box-shadow:0 6px 18px rgba(124,58,237,0.18)
+    }
+    .title{font-size:18px;font-weight:700}
+    .subtitle{font-size:13px;color:var(--muted);margin-top:2px}
+
+    nav{display:flex;gap:12px;align-items:center}
+    .btn{
+      background:transparent;border:1px solid rgba(255,255,255,0.06);padding:10px 14px;border-radius:10px;color:var(--muted);font-weight:600;font-size:14px;cursor:pointer
+    }
+    .btn.primary{background:linear-gradient(90deg,var(--accent),#06b6d4);color:white;border:0;box-shadow:0 8px 30px rgba(7,18,36,0.6)}
+
+    main{
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius:20px;padding:28px;border:1px solid rgba(255,255,255,0.03);
+      backdrop-filter: blur(8px);
+    }
+
+    .hero{
+      display:flex;gap:24px;align-items:center;margin-bottom:26px;flex-wrap:wrap;
+    }
+    .hero-left{flex:1;min-width:220px}
+    .hero h1{margin:0;font-size:28px}
+    .hero p{margin:10px 0 0;color:var(--muted)}
+
+    .projects-grid{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:18px;
+    }
+
+    .card{
+      background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius:14px;padding:14px;border:1px solid rgba(255,255,255,0.03);
+      transition:transform .25s ease, box-shadow .25s ease;
+      min-height:160px;display:flex;flex-direction:column;justify-content:space-between;
+    }
+    .card:hover{transform:translateY(-6px);box-shadow:0 18px 56px rgba(2,6,23,0.6)}
+
+    .thumb{
+      height:100px;border-radius:10px;display:flex;align-items:end;padding:12px;color:#fff;font-weight:700;
+      background:linear-gradient(135deg, rgba(124,58,237,0.9), rgba(6,182,212,0.85));
+      overflow:hidden;position:relative
+    }
+    .thumb small{font-weight:600;color:rgba(255,255,255,0.92)}
+
+    .meta{display:flex;justify-content:space-between;align-items:center;margin-top:12px}
+    .meta .name{font-weight:700}
+    .meta .link{font-size:13px;color:var(--muted);text-decoration:none}
+
+    footer{margin-top:18px;color:var(--muted);font-size:13px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+
+    /* Responsive */
+    @media (max-width:980px){
+      .projects-grid{grid-template-columns:repeat(2,1fr)}
+    }
+    @media (max-width:680px){
+      body{padding:18px}
+      header{flex-direction:column;align-items:flex-start}
+      .projects-grid{grid-template-columns:1fr}
+      .hero{flex-direction:column;align-items:flex-start}
+      .logo{width:44px;height:44px}
+    }
+
+    /* small utilities */
+    .kicker{display:inline-block;background:var(--glass);padding:6px 9px;border-radius:999px;font-weight:700;font-size:12px;color:var(--muted);border:1px solid rgba(255,255,255,0.02)}
+    .muted{color:var(--muted)}
+
+    /* accessible focus */
+    a:focus, button:focus{outline:3px solid rgba(124,58,237,0.16);outline-offset:3px}
+
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo">P</div>
+        <div>
+          <div class="title">Pavi — Projects</div>
+          
+        </div>
+      </div>
+      <nav>
+        <a class="btn" href="#projects">Projects</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-left">
+          <div class="kicker">Selected prototypes</div>
+          <h1>My Projects</h1>
+          <p class="muted">Interactive prototypes below</p>
+        </div>
+        <div class="hero-right">
+          <p class="muted">5 Projects</p>
+        </div>
+      </section>
+
+      <section id="projects" class="projects">
+        <div class="projects-grid">
+
+          <article class="card">
+            <div class="thumb" style="background-image: linear-gradient(135deg,#7c3aed,#06b6d4);">
+              <div>
+                <small>Travel Website</small>
+                <div style="font-size:12px;margin-top:6px;opacity:.95">Interactive travel booking layout</div>
+              </div>
+            </div>
+            <div class="meta">
+              <div>
+                <div class="name">Travel Website</div>
+                <div class="muted" style="font-size:13px">Figma prototype</div>
+              </div>
+              <div>
+                <a class="link" href="https://www.figma.com/proto/WILD7qGNa3MWm9EU8NXM6U" target="_blank" rel="noopener noreferrer">Open →</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="thumb" style="background-image: linear-gradient(135deg,#ef4444,#fb923c);">
+              <div>
+                <small>Meal Prep</small>
+                <div style="font-size:12px;margin-top:6px;opacity:.95">Weekly meal planning UI</div>
+              </div>
+            </div>
+            <div class="meta">
+              <div>
+                <div class="name">Meal Prep</div>
+                <div class="muted" style="font-size:13px">Figma prototype</div>
+              </div>
+              <div>
+                <a class="link" href="https://www.figma.com/proto/oFIBsYJjyI2yu5PQmlwAaa" target="_blank" rel="noopener noreferrer">Open →</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="thumb" style="background-image: linear-gradient(135deg,#06b6d4,#10b981);">
+              <div>
+                <small>Food Delivery App</small>
+                <div style="font-size:12px;margin-top:6px;opacity:.95">Ordering & delivery flows</div>
+              </div>
+            </div>
+            <div class="meta">
+              <div>
+                <div class="name">Food Delivery App</div>
+                <div class="muted" style="font-size:13px">Figma prototype</div>
+              </div>
+              <div>
+                <a class="link" href="https://www.figma.com/proto/hVIIFVVjI4jgho8B0REwBL" target="_blank" rel="noopener noreferrer">Open →</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="thumb" style="background-image: linear-gradient(135deg,#60a5fa,#7c3aed);">
+              <div>
+                <small>Weather App</small>
+                <div style="font-size:12px;margin-top:6px;opacity:.95">Daily & weekly forecast UI</div>
+              </div>
+            </div>
+            <div class="meta">
+              <div>
+                <div class="name">Weather App</div>
+                <div class="muted" style="font-size:13px">Figma prototype</div>
+              </div>
+              <div>
+                <a class="link" href="https://www.figma.com/proto/bbOTFKAuH4ydvyg51bbwmK" target="_blank" rel="noopener noreferrer">Open →</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="thumb" style="background-image: linear-gradient(135deg,#f97316,#ef4444);">
+              <div>
+                <small>Puppy Login</small>
+                <div style="font-size:12px;margin-top:6px;opacity:.95">Playful login screen</div>
+              </div>
+            </div>
+            <div class="meta">
+              <div>
+                <div class="name">Puppy Login</div>
+                <div class="muted" style="font-size:13px">Figma prototype</div>
+              </div>
+              <div>
+                <a class="link" href="https://www.figma.com/proto/cEbOyUXNhLoplEiImZpQwn" target="_blank" rel="noopener noreferrer">Open →</a>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+
+    </main>
+
+  
+
+  </div>
+  <script>
+    // small helper: smooth scroll for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click',e=>{
+        const href = a.getAttribute('href');
+        if(href.length>1){
+          e.preventDefault();
+          const el = document.querySelector(href);
+          if(el) el.scrollIntoView({behavior:'smooth',block:'start'});
+        }
+      })
+    })
+  </script>
+</body>
+</html>
